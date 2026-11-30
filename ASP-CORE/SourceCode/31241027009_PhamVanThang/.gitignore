@@ -1,0 +1,11 @@
+bin/
+obj/
+publish/
+.vs/
+.vscode/
+*.user
+*.zip
+# Cấu hình thật chứa mật khẩu - KHÔNG commit
+appsettings.Local.json
+appsettings.Production.json
+appsettings.Development.json

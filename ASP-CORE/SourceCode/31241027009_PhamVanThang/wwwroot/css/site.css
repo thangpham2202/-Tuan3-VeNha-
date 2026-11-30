@@ -1,0 +1,7 @@
+html { font-size: 14px; position: relative; min-height: 100%; }
+@media (min-width: 768px) { html { font-size: 16px; } }
+body { margin-bottom: 60px; }
+.footer { position: absolute; bottom: 0; width: 100%; white-space: nowrap; line-height: 60px; }
+.product-img { width: 100%; max-width: 200px; height: auto; display: block; margin-bottom: 8px; }
+.product-img-small { width: 160px; height: auto; }
+.qty-input { width: 80px; }

@@ -1,0 +1,33 @@
+@model IEnumerable<_31241027009_PhamVanThang.Models.Movie>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2>31241027009 - Phạm Văn Thắng</h2>
+
+<p>
+    <a class="btn btn-success" asp-action="Create">Thêm sản phẩm mới</a>
+</p>
+
+<div class="container">
+    <div class="row grid-demo">
+        @foreach (var item in Model)
+        {
+            <div class="col-12 col-sm-6 col-md-4 mb-4">
+                <img src="@item.PicturePath" class="product-img" alt="@item.Title" />
+                <p>@item.PicturePath</p>
+                <p>@Html.DisplayNameFor(model => model.Title): @Html.DisplayFor(modelItem => item.Title)</p>
+                <p>@Html.DisplayNameFor(model => model.Rated): @Html.DisplayFor(modelItem => item.Rated)</p>
+                <p>@Html.DisplayNameFor(model => model.Price): @Html.DisplayFor(modelItem => item.Price)</p>
+                <p>@Html.DisplayNameFor(model => model.Summary): @Html.DisplayFor(modelItem => item.Summary)</p>
+                <p>@Html.DisplayNameFor(model => model.ReleaseDate): @item.ReleaseDate.ToString("dd/MM/yyyy")</p>
+                <p>@Html.DisplayNameFor(model => model.Genre): @(item.GenreObj?.Name)</p>
+                <a class="btn btn-primary" asp-action="AddToCart" asp-route-id="@item.ID">Mua</a>
+                <a class="btn btn-outline-secondary btn-sm" asp-action="Edit" asp-route-id="@item.ID">Sửa</a>
+                <a class="btn btn-outline-secondary btn-sm" asp-action="Details" asp-route-id="@item.ID">Chi tiết</a>
+                <a class="btn btn-outline-danger btn-sm" asp-action="Delete" asp-route-id="@item.ID">Xóa</a>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,31 @@
+@model _31241027009_PhamVanThang.Models.Movie
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Movie</h4>
+    <hr />
+    <img src="@Model.PicturePath" class="product-img-small mb-3" alt="@Model.Title" />
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Title)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Title)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Summary)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Summary)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ReleaseDate)</dt>
+        <dd class="col-sm-9">@Model.ReleaseDate.ToString("dd/MM/yyyy")</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Genre)</dt>
+        <dd class="col-sm-9">@(Model.GenreObj?.Name)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Price)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Price)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Rated)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Rated)</dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.ID">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>
